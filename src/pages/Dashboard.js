@@ -36,6 +36,7 @@ import { PortalMembroScreen } from '../components/dashboard/portal/PortalMembroS
 import { AtivarNotificacoes } from '../components/AtivarNotificacoes/AtivarNotificacoes.tsx';
 import { fetchConfigIle } from '../services/configIle.ts';
 import { fetchMinhaCasa } from '../services/casa.ts';
+import { CasaBloqueada } from '../components/CasaBloqueada/CasaBloqueada.tsx';
 import { LOGO_PLATAFORMA, definirSlugCasa, definirIdentidadeCasa } from '../lib/plataforma.ts';
 import {
   countNotificacoesNaoLidas,
@@ -215,6 +216,7 @@ const Dashboard = () => {
   const [nomeTerreiro, setNomeTerreiro] = useState('Casa');
   const [logoCasa, setLogoCasa] = useState(LOGO_PLATAFORMA);
   const [casaBloqueada, setCasaBloqueada] = useState(null);
+  const [emailLogado, setEmailLogado] = useState(null);
   const [grupoAberto, setGrupoAberto] = useState(() => {
     const saved = sessionStorage.getItem('dash_grp_open');
     if (saved === 'fin' || saved === 'cfg') return saved;
@@ -327,6 +329,7 @@ const Dashboard = () => {
 
     const uid = sessao.session.user?.id ?? null;
     setUserId(uid);
+    setEmailLogado(sessao.session.user?.email ?? null);
 
     // Plataforma: cada acesso pertence a uma casa. Diretoria da associação vai para /associacao;
     // casa aguardando liberação ou suspensa vê o aviso em vez da área restrita.
@@ -903,22 +906,16 @@ const Dashboard = () => {
   if (loading) return <section className="dash-page"><p>Carregando dashboard...</p></section>;
 
   if (casaBloqueada) {
-    const aguardando = casaBloqueada.status === 'aguardando';
-    const testeAcabou = casaBloqueada.status === 'teste';
     return (
-      <section className="dash-page dash-casa-bloqueada">
-        <h1>{casaBloqueada.nome}</h1>
-        <p className="dash-error">
-          {aguardando
-            ? 'O cadastro da casa foi recebido e está aguardando a liberação da associação. Você recebe um aviso assim que for liberado.'
-            : testeAcabou
-              ? 'O período de teste grátis terminou. Fale com a associação para ativar a casa; nada do que foi cadastrado se perde.'
-              : 'O acesso desta casa está suspenso. Fale com a associação para reativar; os dados continuam guardados.'}
-        </p>
-        <button type="button" className="dash-btn-primary" onClick={handleLogout}>
-          Sair
-        </button>
-      </section>
+      <CasaBloqueada
+        casa={casaBloqueada}
+        email={emailLogado}
+        onSair={handleLogout}
+        onLiberada={() => {
+          setCasaBloqueada(null);
+          void carregarDados();
+        }}
+      />
     );
   }
 

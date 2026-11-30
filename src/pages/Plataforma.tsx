@@ -128,10 +128,6 @@ const FORA: Array<{ item: string; porque: string }> = [
     porque: 'Fica de fora por decisão: a associação vê só a ficha da casa e a contagem de filhos.',
   },
   {
-    item: 'Migração dos dados do sistema do Ilê',
-    porque: 'O Ilê continua no sistema dele. Se quiser entrar na plataforma, a importação é um trabalho à parte.',
-  },
-  {
     item: 'Nota fiscal e contabilidade',
     porque: 'O caixa é gerencial; não emite nota nem substitui o contador.',
   },
