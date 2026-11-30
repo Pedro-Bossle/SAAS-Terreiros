@@ -1667,7 +1667,7 @@ const Dashboard = () => {
                   </span>
                 </header>
                 <p className="dash-overview-card__value">{totalPessoas}</p>
-                <p className="dash-overview-card__meta">Pessoas cadastradas no ilê</p>
+                <p className="dash-overview-card__meta">Pessoas cadastradas na casa</p>
               </article>
 
               <article className="dash-overview-card dash-overview-card--quarter dash-overview-card--birthdays" data-tour="aniversarios-mes">

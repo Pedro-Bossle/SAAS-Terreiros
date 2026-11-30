@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { MODO_TESTE } from '../../lib/supabaseClient';
 import {
   ativarPush,
   desativarPush,
@@ -22,7 +23,13 @@ type Props = {
 type Estado = 'carregando' | 'ativo' | 'inativo' | 'bloqueado' | 'ios-instalar' | 'sem-suporte';
 
 /** Cartão para ligar/desligar as notificações deste aparelho. */
-export function AtivarNotificacoes({ publico, sessaoPortal, descricao, variante = 'dash', compactoQuandoAtivo = true }: Props) {
+/** No modo de teste (sem Supabase) não há servidor de push: o cartão fica oculto. */
+export function AtivarNotificacoes(props: Props) {
+  if (MODO_TESTE) return null;
+  return <AtivarNotificacoesReal {...props} />;
+}
+
+function AtivarNotificacoesReal({ publico, sessaoPortal, descricao, variante = 'dash', compactoQuandoAtivo = true }: Props) {
   const [estado, setEstado] = useState<Estado>('carregando');
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
