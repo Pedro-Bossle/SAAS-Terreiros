@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/SAAS-Terreiros/static/css/main.fe7b437b.css",
+    "main.js": "/SAAS-Terreiros/static/js/main.4456e926.js",
+    "static/js/239.26bee3c3.chunk.js": "/SAAS-Terreiros/static/js/239.26bee3c3.chunk.js",
+    "static/js/977.af510e21.chunk.js": "/SAAS-Terreiros/static/js/977.af510e21.chunk.js",
+    "static/js/732.a5d8cc2e.chunk.js": "/SAAS-Terreiros/static/js/732.a5d8cc2e.chunk.js",
+    "index.html": "/SAAS-Terreiros/index.html",
+    "main.fe7b437b.css.map": "/SAAS-Terreiros/static/css/main.fe7b437b.css.map",
+    "main.4456e926.js.map": "/SAAS-Terreiros/static/js/main.4456e926.js.map",
+    "239.26bee3c3.chunk.js.map": "/SAAS-Terreiros/static/js/239.26bee3c3.chunk.js.map",
+    "977.af510e21.chunk.js.map": "/SAAS-Terreiros/static/js/977.af510e21.chunk.js.map",
+    "732.a5d8cc2e.chunk.js.map": "/SAAS-Terreiros/static/js/732.a5d8cc2e.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.fe7b437b.css",
+    "static/js/main.4456e926.js"
+  ]
+}
