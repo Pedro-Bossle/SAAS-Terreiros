@@ -907,3 +907,24 @@
   color: var(--bordo);
   font-weight: 600;
 }
+
+.doc-passos li {
+  align-items: flex-start;
+  padding: 0.9rem 1.1rem;
+}
+.doc-passos li > span:first-child {
+  background: var(--bordo);
+  border-color: var(--bordo);
+  color: #fff;
+  margin-top: 0.1rem;
+}
+.doc-passos strong {
+  color: var(--bordo);
+  font-size: 1rem;
+}
+.doc-passos p {
+  margin: 0.25rem 0 0;
+  color: #5e5650;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
