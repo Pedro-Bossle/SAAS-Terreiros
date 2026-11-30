@@ -20,6 +20,7 @@ import Pagar from './pages/Pagar';
 import Portal from './pages/Portal';
 import Agendar from './pages/Agendar';
 import { ModoTeste } from './components/ModoTeste/ModoTeste';
+import { BASE } from './lib/plataforma';
 
 function App() {
   const location = useLocation();
@@ -33,7 +34,7 @@ function App() {
     if (entradaRef.current !== '/') return undefined;
     entradaRef.current = null;
     supabase.auth.getSession().then(({ data }) => {
-      if (window.location.pathname !== '/') return;
+      if (window.location.pathname.replace(BASE, '') !== '/') return;
       if (data?.session) {
         navigate('/dashboard', { replace: true });
         return;

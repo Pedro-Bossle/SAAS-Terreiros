@@ -16,6 +16,8 @@ Enquanto o projeto Supabase não existe, o sistema roda **inteiro no navegador**
 - Valem as mesmas regras do banco real: cada casa só vê os próprios dados, o caixa recebe as baixas automaticamente, casa aguardando ou suspensa fica bloqueada, etc. (código em `src/lib/local/`).
 - E-mails e notificações push não são enviados; quando um acesso é criado, a senha provisória aparece na tela.
 
+**Site de teste no GitHub Pages:** https://pedro-bossle.github.io/SAAS-Terreiros/ (a branch `main` guarda só o site gerado). Para publicar uma versão nova: `npm run build:pages` e copiar o conteúdo de `build/` para a raiz da `main`.
+
 **Quando o Supabase for criado**, siga "Como colocar no ar" abaixo e preencha o `.env.local`: o mesmo código passa a usar o banco real, sem mudar nada nas telas. Para forçar o modo de teste mesmo com as variáveis preenchidas, use `REACT_APP_MODO_TESTE=true`.
 
 ## Perfis

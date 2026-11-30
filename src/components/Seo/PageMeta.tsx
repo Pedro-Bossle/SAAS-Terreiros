@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { PLATAFORMA_NOME } from '../../lib/plataforma';
+import { origemPublica, PLATAFORMA_NOME } from '../../lib/plataforma';
 
 const DEFAULT_DESC =
   'Gestão para casas de religião de matriz africana: agenda, membros, mensalidades, caixa e portal do membro.';
@@ -35,7 +35,7 @@ export function PageMeta({ title, description = DEFAULT_DESC, path = '', site = 
       el.setAttribute('content', content);
     };
 
-    const base = typeof window !== 'undefined' ? window.location.origin : '';
+    const base = typeof window !== 'undefined' ? origemPublica() : '';
     const url = path ? `${base}${path.startsWith('/') ? path : `/${path}`}` : typeof window !== 'undefined' ? window.location.href : '';
 
     setMeta('name', 'description', description);

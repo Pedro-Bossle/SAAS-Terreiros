@@ -11,6 +11,7 @@ import {
 import './Auth.css';
 import AuthShell from '../components/AuthShell/AuthShell';
 import IconeOlho from '../components/IconeOlho';
+import { origemPublica } from '../lib/plataforma';
 
 function getMensagemErroAuth(errorMessage) {
   const msg = (errorMessage || '').toLowerCase();
@@ -49,7 +50,7 @@ function getMensagemErroAuth(errorMessage) {
 function getPasswordResetRedirectUrl() {
   const configured = process.env.REACT_APP_PASSWORD_RESET_REDIRECT_URL?.trim();
   if (configured) return configured;
-  return `${window.location.origin}/redefinir-senha`;
+  return `${origemPublica()}/redefinir-senha`;
 }
 
 const Login = () => {

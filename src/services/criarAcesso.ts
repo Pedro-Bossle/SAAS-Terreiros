@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabaseClient';
 import { enviarEmail } from './enviarEmail';
+import { origemPublica } from '../lib/plataforma';
 
 export type CriarAcessoInput = {
   email: string;
@@ -28,7 +29,7 @@ export async function criarAcesso(input: CriarAcessoInput): Promise<CriarAcessoR
       email,
       nome_exibicao: input.nome_exibicao?.trim() || undefined,
       is_admin: input.is_admin !== false,
-      site_url: typeof window !== 'undefined' ? window.location.origin : undefined,
+      site_url: typeof window !== 'undefined' ? origemPublica() : undefined,
     },
   });
 
@@ -93,7 +94,7 @@ export async function reenviarCredenciaisAcesso(opts: {
   nome?: string | null;
   senha: string;
 }): Promise<void> {
-  const loginUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/login`;
+  const loginUrl = `${origemPublica()}/login`;
   const subject = 'Acesso à área restrita da casa';
   const text = [
     `Olá${opts.nome ? ` ${opts.nome}` : ''},`,

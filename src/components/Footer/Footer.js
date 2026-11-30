@@ -2,6 +2,7 @@ import "./Footer.css"
 import { Link } from "react-router-dom"
 import { LOGO_PLATAFORMA, PLATAFORMA_NOME } from "../../lib/plataforma"
 import { buildWaMeLink } from "../../utils/whatsappLink"
+import { asset } from "../../lib/plataforma"
 
 /** Rodapé do site público: dados da casa (quando houver) e da plataforma. */
 const Footer = ({ casa = null }) => {
@@ -26,12 +27,12 @@ const Footer = ({ casa = null }) => {
                             <ul>
                                 {whats ? (
                                     <a className="footer-list_item" href={whats} target="_blank" rel="noopener noreferrer">
-                                        <img className="icon" src="/images/icons/ico whatsapp.png" alt="" aria-hidden="true"></img>WhatsApp da casa
+                                        <img className="icon" src={asset('/images/icons/ico whatsapp.png')} alt="" aria-hidden="true"></img>WhatsApp da casa
                                     </a>
                                 ) : null}
                                 {casa.endereco || casa.cidade ? (
                                     <p className="footer-list_item">
-                                        <img className="icon" src="/images/icons/ico location.png" alt="" aria-hidden="true"></img>
+                                        <img className="icon" src={asset('/images/icons/ico location.png')} alt="" aria-hidden="true"></img>
                                         {[casa.endereco, [casa.cidade, casa.uf].filter(Boolean).join(' - ')].filter(Boolean).join(', ')}
                                     </p>
                                 ) : null}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { BASE } from '../../lib/plataforma';
 import { MODO_TESTE } from '../../lib/supabaseClient';
 import { restaurarDadosDeExemplo } from '../../lib/local/cliente';
 import { LOGINS_TESTE, PORTAL_TESTE, SENHA_TESTE } from '../../lib/local/semente';
@@ -14,7 +15,7 @@ export function ModoTeste() {
   const restaurar = () => {
     if (!window.confirm('Apagar tudo o que foi feito neste navegador e voltar aos dados de exemplo?')) return;
     restaurarDadosDeExemplo();
-    window.location.assign('/');
+    window.location.assign(`${BASE}/`);
   };
 
   return (
@@ -41,11 +42,11 @@ export function ModoTeste() {
           </ul>
           <p className="modo-teste__rotulo">Portal do membro</p>
           <p>
-            <a href={`/${PORTAL_TESTE.slug}`}>/{PORTAL_TESTE.slug}</a> · CPF <code>{PORTAL_TESTE.cpf}</code> · nascimento{' '}
+            <Link to={`/${PORTAL_TESTE.slug}`}>/{PORTAL_TESTE.slug}</Link> · CPF <code>{PORTAL_TESTE.cpf}</code> · nascimento{' '}
             <code>{PORTAL_TESTE.nascimento}</code>
           </p>
           <p>
-            Agendar: <a href={`/${PORTAL_TESTE.slug}/agendar`}>/{PORTAL_TESTE.slug}/agendar</a>
+            Agendar: <Link to={`/${PORTAL_TESTE.slug}/agendar`}>/{PORTAL_TESTE.slug}/agendar</Link>
           </p>
           <button type="button" className="modo-teste__restaurar" onClick={restaurar}>
             Restaurar dados de exemplo

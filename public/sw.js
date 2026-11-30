@@ -19,8 +19,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(titulo, {
       body: dados.body || '',
-      icon: '/logo192.png',
-      badge: '/logo192.png',
+      icon: 'logo192.png',
+      badge: 'logo192.png',
       tag: dados.tag || undefined,
       renotify: Boolean(dados.tag),
       data: { url: dados.url || '/' },

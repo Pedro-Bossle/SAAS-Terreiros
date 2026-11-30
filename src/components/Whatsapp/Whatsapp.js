@@ -1,5 +1,6 @@
 import './Whatsapp.css';
 import { buildWaMeLink } from '../../utils/whatsappLink';
+import { asset } from '../../lib/plataforma';
 
 /** Botão flutuante de WhatsApp da casa. */
 const Whatsapp = ({ telefone }) => {
@@ -13,7 +14,7 @@ const Whatsapp = ({ telefone }) => {
       rel="noopener noreferrer"
       aria-label="Conversar com a casa no WhatsApp"
     >
-      <img className="botao_wpp_ico" src="/images/icons/ico whatsapp 2.png" alt="" />
+      <img className="botao_wpp_ico" src={asset('/images/icons/ico whatsapp 2.png')} alt="" />
     </a>
   );
 };
