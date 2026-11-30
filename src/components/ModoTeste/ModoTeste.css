@@ -95,3 +95,41 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Atalhos de preenchimento nas telas de entrada (só modo de teste) */
+.preencher-teste {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px dashed #c57c1d;
+  border-radius: 12px;
+  background: #fbf0dc;
+  color: #5a3a0a;
+  font: 13px/1.4 Poppins, system-ui, sans-serif;
+  text-align: left;
+}
+.preencher-teste__titulo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.preencher-teste__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preencher-teste__opcao {
+  border: 1px solid #c57c1d;
+  background: #fff;
+  color: #530526;
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 34px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.preencher-teste__opcao:hover,
+.preencher-teste__opcao:focus-visible {
+  background: #530526;
+  color: #fff;
+}
