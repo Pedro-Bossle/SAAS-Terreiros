@@ -1,0 +1,421 @@
+/* Páginas da plataforma: início, cadastrar casa e área da associação */
+.plat {
+  --plat-bordo: #530526;
+  --plat-bordo2: #6d0a33;
+  --plat-ouro: #c57c1d;
+  --plat-ouro-cl: #e9c98a;
+  --plat-bg: #f5f3ee;
+  --plat-bd: #e6e1d8;
+  --plat-tx: #1c1517;
+  --plat-mut: #6b6b6b;
+  --plat-ok: #1f7a48;
+  --plat-okb: #e3f3e8;
+  --plat-bad: #b0202c;
+  --plat-badb: #fbe4e4;
+  --plat-warn: #8a5410;
+  --plat-warnb: #fbf0dc;
+  background: var(--plat-bg);
+  color: var(--plat-tx);
+  font-family: Poppins, system-ui, sans-serif;
+  min-height: 60vh;
+}
+
+.plat-hero {
+  background: linear-gradient(160deg, var(--plat-bordo) 0%, var(--plat-bordo2) 100%);
+  color: #f7eee6;
+  padding: clamp(2.5rem, 6vw, 5rem) 1rem;
+  text-align: center;
+}
+.plat-hero h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0 auto 0.75rem;
+  max-width: 22ch;
+  line-height: 1.1;
+}
+.plat-hero p {
+  max-width: 60ch;
+  margin: 0 auto;
+  color: #f1dfcf;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.plat-hero__acoes {
+  margin-top: 1.75rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.plat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.plat-btn--ouro {
+  background: var(--plat-ouro-cl);
+  color: #2a0213;
+}
+.plat-btn--linha {
+  border-color: #ffffff66;
+  color: #fff;
+  background: transparent;
+}
+.plat-btn--bordo {
+  background: var(--plat-bordo);
+  color: #fff;
+}
+.plat-btn--sec {
+  background: #fff;
+  border-color: var(--plat-bd);
+  color: var(--plat-tx);
+}
+.plat-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.plat-secao {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem;
+}
+.plat-secao h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  color: var(--plat-bordo);
+  margin: 0 0 1.25rem;
+}
+.plat-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.plat-cartao {
+  background: #fff;
+  border: 1px solid var(--plat-bd);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+.plat-cartao h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--plat-bordo);
+}
+.plat-cartao p,
+.plat-cartao li {
+  margin: 0;
+  color: var(--plat-mut);
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+.plat-cartao ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.plat-passos {
+  counter-reset: passo;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.plat-passos li {
+  counter-increment: passo;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--plat-bd);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+.plat-passos li::before {
+  content: counter(passo);
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--plat-bordo);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Formulário (cadastrar casa / nova casa) */
+.plat-form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.plat-form__duas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem;
+}
+.plat-campo {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.plat-campo input,
+.plat-campo select,
+.plat-campo textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d6cfc3;
+  border-radius: 10px;
+  background: #fff;
+  min-height: 44px;
+  width: 100%;
+}
+.plat-campo small {
+  color: var(--plat-mut);
+  font-weight: 400;
+}
+.plat-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.plat-checks label {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-weight: 400;
+  min-height: 32px;
+}
+.plat-aviso {
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+}
+.plat-aviso--erro {
+  background: var(--plat-badb);
+  color: var(--plat-bad);
+}
+.plat-aviso--ok {
+  background: var(--plat-okb);
+  color: var(--plat-ok);
+}
+
+/* Área da associação */
+.assoc {
+  min-height: 100vh;
+}
+.assoc-topo {
+  background: var(--plat-bordo);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.assoc-topo img {
+  width: 40px;
+  height: 40px;
+}
+.assoc-topo strong {
+  display: block;
+  font-size: 1rem;
+}
+.assoc-topo small {
+  color: var(--plat-ouro-cl);
+}
+.assoc-topo__acoes {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+.assoc-abas {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--plat-bd);
+  overflow-x: auto;
+}
+.assoc-abas button {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 0.85rem 0.9rem;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--plat-mut);
+}
+.assoc-abas button.is-on {
+  color: var(--plat-bordo);
+  border-bottom-color: var(--plat-ouro);
+  font-weight: 600;
+}
+.assoc-corpo {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  display: grid;
+  gap: 1rem;
+}
+.assoc-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+.assoc-kpi {
+  background: #fff;
+  border: 1px solid var(--plat-bd);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+.assoc-kpi span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--plat-mut);
+}
+.assoc-kpi strong {
+  font-size: 1.6rem;
+  color: var(--plat-bordo);
+}
+.assoc-ferramentas {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.assoc-ferramentas input,
+.assoc-ferramentas select {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #d6cfc3;
+  border-radius: 10px;
+  min-height: 42px;
+  background: #fff;
+}
+.assoc-ferramentas input {
+  flex: 1 1 220px;
+}
+.assoc-lista {
+  display: grid;
+  gap: 0.6rem;
+}
+.assoc-casa {
+  background: #fff;
+  border: 1px solid var(--plat-bd);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+}
+.assoc-casa__logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--plat-bg);
+}
+.assoc-casa h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.assoc-casa p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--plat-mut);
+}
+.assoc-casa__acoes {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.assoc-casa__acoes .plat-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+}
+.assoc-status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+.assoc-status--aguardando {
+  background: var(--plat-warnb);
+  color: var(--plat-warn);
+}
+.assoc-status--teste {
+  background: #e7eefb;
+  color: #2a4f8f;
+}
+.assoc-status--ativa {
+  background: var(--plat-okb);
+  color: var(--plat-ok);
+}
+.assoc-status--suspensa {
+  background: var(--plat-badb);
+  color: var(--plat-bad);
+}
+.assoc-ficha {
+  background: #fff;
+  border: 1px solid var(--plat-bd);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+.assoc-ficha dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0;
+}
+.assoc-ficha dt {
+  font-size: 0.8rem;
+  color: var(--plat-mut);
+}
+.assoc-ficha dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.assoc-vazio {
+  text-align: center;
+  color: var(--plat-mut);
+  padding: 2rem 1rem;
+}
+
+@media (max-width: 640px) {
+  .assoc-casa {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .assoc-casa__logo {
+    width: 40px;
+    height: 40px;
+  }
+  .assoc-casa__acoes {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}

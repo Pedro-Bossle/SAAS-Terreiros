@@ -1,66 +1,132 @@
 # SaaS Terreiros
 
-Plataforma de gestão para casas de religião de matriz africana, pensada para associações de terreiros. Cada casa tem a sua área restrita, os filhos de santo acompanham tudo por um link público, e a associação controla o cadastro e a liberação das casas.
+Plataforma de gestão para casas de religião de matriz africana, pensada para associações de terreiros. Cada casa tem a sua área restrita e o seu endereço próprio, os filhos de santo acompanham tudo pelo portal, e a associação controla o cadastro e a liberação das casas.
 
-É baseada no sistema que o **Ilê Sàngó Òsun** já usa no dia a dia, adaptada para atender várias casas ao mesmo tempo.
+É o **mesmo sistema do Ilê Sàngó Òsun** (mesmas telas e funcionalidades, mesmo código React e mesmas regras no banco), adaptado para atender várias casas ao mesmo tempo.
 
-**Protótipo navegável:** https://pedro-bossle.github.io/SAAS-Terreiros/
-
-> O protótipo roda inteiro no navegador, com dados fictícios. O que você altera fica salvo só no seu aparelho, e o botão **Restaurar** volta ao exemplo.
+> O protótipo navegável antigo (só front-end, dados fictícios) continua em [`prototipo/index.html`](prototipo/index.html), publicado em https://pedro-bossle.github.io/SAAS-Terreiros/prototipo/.
 
 ## Perfis
 
-| Perfil | O que faz | O que vê |
+| Perfil | Entra por | O que faz |
 | --- | --- | --- |
-| **Associação** | Cadastra as casas, libera o acesso, acompanha a situação e a faixa de plano | Ficha, plano e situação de cada casa (não vê o financeiro das casas) |
-| **Dirigente** | Usa a área restrita da própria casa | Agenda, membros, mensalidades, caixa, clientes, catálogo, portal |
-| **Filho de santo** | Não tem login: abre o link da casa | Comunicados, calendário e, pelo CPF, os próprios débitos e agendamentos |
+| **Associação** | `/login` → `/associacao` | Cadastra casas, libera o teste grátis, ativa, suspende e acompanha a faixa de plano. Vê a ficha e o número de filhos de cada casa, não os dados internos |
+| **Administrador da casa** (dirigente) | `/login` → `/dashboard` | Usa a área restrita completa da própria casa e cria os acessos da equipe |
+| **Equipe da casa** | `/login` → `/dashboard` | Usa as telas que o administrador liberou (permissão por tela, como no Ilê) |
+| **Filho de santo / cliente** | Endereço da casa | Portal do membro, agendamento, cadastro e pagamento por Pix, sem login |
 
-## Funcionalidades
+## Telas e funcionalidades
 
-### Área da associação
-- Visão geral com casas aguardando liberação e testes grátis perto do fim
-- Lista de terreiros com busca e filtro por situação
-- Cadastro de terreiro: nome, logo, linhas trabalhadas, dirigente, Pix, endereço e número de filhos
-- Ciclo da casa: **Aguardando liberação → Em teste (30 dias grátis) → Ativa**, com opção de suspender e reativar
-- Planos por faixa de filhos (1–25, 26–50, 51+), com valores a definir
-- Acessos da diretoria da associação
+As telas da área restrita são as do Ilê, com o nome e o logo de cada casa:
 
-### Área restrita da casa (dirigente)
 - **Visão geral:** próximo compromisso e evento, saldo do mês, valores em aberto, membros, clientes, aniversariantes e catálogo
-- **Agenda:** eventos (com opção de aparecer no portal) e compromissos internos
-- **Membros:** ficha com CPF, nascimento, telefone, orixás, débitos e cobrança por WhatsApp
-- **Mensalidades e Atrasados:** grade anual por filho; dar baixa lança no caixa automaticamente
-- **Cobranças:** valores avulsos ou parcelados (feituras, obrigações etc.)
-- **Fluxo de caixa:** entradas e saídas, com lançamentos automáticos das baixas
-- **Clientes:** histórico de atendimentos e recibo com o Pix da casa
-- **Catálogo:** itens e serviços com preço
-- **Portal do membro:** endereço público, link com código, comunicados e horários abertos para agendamento
-- **Configurações:** dados da casa, orixás e qualidades, e acessos de admin com permissão por tela
+- **Agenda:** eventos e compromissos, categorias com cor, recorrência, atribuição a zeladores e copiar para o WhatsApp
+- **Membros:** ficha completa (dados pessoais, orisás, orumalé com histórico, exus, umbanda), PDF da ficha, planilha e cadastros pendentes
+- **Portal do membro:** endereço da casa, link com código, comunicados, horários abertos para agendamento, zeladores e link de agendamento
+- **Clientes:** histórico de visitas, atendimento com comanda, orçamento e recibo com o Pix da casa
+- **Catálogo:** grupos com subitens e valores
+- **Caixa:** entradas e saídas, categorias, exportação para planilha e lançamentos automáticos
+- **Mensalidades e Atrasados:** grade anual por filho, baixa em lote, isenção e cobrança por WhatsApp
+- **Cobranças:** valores avulsos ou parcelados, pagamentos parciais e link de pagamento Pix
+- **Orixás:** orixás, qualidades e sobrenomes (cada casa recebe a base do Ilê e edita a sua cópia)
+- **Dados da casa:** nome, logo, WhatsApp, Pix, endereço e valor da mensalidade
+- **Acessos:** contas da equipe com permissão por tela, auditoria e restauração de excluídos
+- **Notificações push** para a equipe e para os membros
 
-### Portal do membro (link público)
-- Endereço com o nome da casa (`/nome-da-casa`) ou link com código mascarado
-- Comunicados e calendário de atividades
-- Entrada com CPF e data de nascimento para ver débitos, agendar horários e conferir os próprios dados
+## Endereços
 
-## Como usar o protótipo
+| Endereço | Página |
+| --- | --- |
+| `/` | Início da plataforma |
+| `/cadastrar-casa` | Pedido de cadastro de uma casa (entra como "aguardando liberação") |
+| `/login`, `/redefinir-senha`, `/trocar-senha` | Entrada (a mesma para todas as casas e para a associação) |
+| `/dashboard` | Área restrita da casa do acesso logado |
+| `/associacao` | Área da associação |
+| `/<casa>` | Portal do membro da casa |
+| `/<casa>/agendar` | Agendamento público |
+| `/<casa>/eventos`, `/<casa>/catalogo` | Agenda e catálogo públicos da casa |
+| `/<casa>/cadastro` | Ficha de cadastro de membro |
+| `/<casa>/pagar?v=…` | Link de cobrança com QR Pix |
+| `/portal/<código>`, `/agendar/<código>`, `/cadastro/<código>` | Links com código (a casa pode trocar a qualquer momento) |
 
-1. Abra o link acima (ou o `index.html` direto no navegador).
-2. O **Guia** abre na primeira visita com um roteiro de demonstração.
-3. Troque de perfil e de casa pela barra escura no topo.
-4. Cada tela tem uma caixa **Como funciona**; o botão **Explicações** liga ou desliga todas.
+`<casa>` é o endereço escolhido em **Portal do membro** (gerado do nome da casa no cadastro).
 
-Funciona no celular e no computador.
+## Como as casas ficam separadas
 
-## Stack prevista para a versão real
+O esquema está em [`supabase/migrations/20261201120000_esquema_multicasa.sql`](supabase/migrations/20261201120000_esquema_multicasa.sql):
 
-- **Front-end:** React, reaproveitando a estrutura de telas e permissões do sistema do Ilê
-- **Banco e autenticação:** Supabase (Postgres com isolamento por casa)
+- Toda tabela da casa tem `terreiro_id`, preenchido automaticamente; o front-end não envia esse campo.
+- **Área restrita:** a casa vem de `profiles.terreiro_id`, e as políticas RLS só mostram linhas dessa casa. Casa aguardando, suspensa ou com o teste vencido não acessa nada.
+- **Páginas públicas:** a casa vem do link (código ou endereço). As funções públicas rodam com o papel `tenant_fn`, que não ignora o RLS, então tudo o que leem e gravam fica preso à casa do link.
+- **Associação:** tabela `associacao_admins`. Gerencia a tabela `terreiros` e chama `associacao_terreiros()` / `associacao_mudar_status()`.
+- **Casa nova:** o gatilho de `terreiros` cria a configuração, os links do portal, do agendamento e do cadastro, as categorias de caixa e de agenda, e a cópia dos orixás, qualidades e sobrenomes ([`20261201120100_modelo_orixas.sql`](supabase/migrations/20261201120100_modelo_orixas.sql)).
+
+Os testes de isolamento rodam num Postgres local, sem Supabase:
+
+```bash
+bash supabase/tests/rodar.sh
+```
+
+## Como colocar no ar
+
+1. **Supabase:** crie um projeto novo (não use o do Ilê) e aplique as migrations:
+
+   ```bash
+   supabase link --project-ref <ref-do-projeto>
+   ```
+
+   ```bash
+   supabase db push
+   ```
+
+2. **Primeiro acesso da associação:** crie o usuário em Authentication → Users e rode no SQL Editor:
+
+   ```sql
+   insert into public.associacao_admins (user_id, nome, email)
+   select id, 'Diretoria', email from auth.users where email = 'diretoria@exemplo.com';
+   ```
+
+3. **Edge Functions:** defina os secrets e publique as funções:
+
+   ```bash
+   supabase secrets set SITE_URL=https://seudominio.com.br RESEND_API_KEY=re_... EMAIL_FROM="noreply@seudominio.com.br" PLATAFORMA_NOME="Plataforma Terreiros"
+   ```
+
+   ```bash
+   supabase functions deploy criar-acesso excluir-acesso enviar-email avisar-cadastro-membro
+   ```
+
+   ```bash
+   supabase functions deploy criar-terreiro enviar-redefinicao-senha enviar-push --no-verify-jwt
+   ```
+
+4. **Notificações push (opcional):** no Vault do projeto, crie `push_vapid_public`, `push_vapid_private`, `push_segredo_envio` e `push_funcao_url` (a URL da função `enviar-push`).
+
+5. **Front-end:** copie `.env.example` para `.env.local`, preencha a URL e a chave pública do Supabase, e faça o build:
+
+   ```bash
+   npm ci
+   ```
+
+   ```bash
+   npm run build
+   ```
+
+   O deploy na Cloudflare usa o `wrangler.jsonc` (pasta `build`, com fallback de SPA).
+
+## Diferenças em relação ao Ilê
+
+- O site institucional do Ilê (Início, Sobre, Cultos, Contato) virou o início da plataforma; cada casa tem as próprias páginas de portal, agenda, catálogo, agendamento, cadastro e pagamento.
+- "Dados do Ilê" virou **Dados da casa**, com o campo **WhatsApp da casa** (no Ilê o número ficava fixo no código).
+- Nome, logo e assinatura de PDFs, recibos e e-mails vêm de Dados da casa.
+- Telas e regras novas da plataforma: início, cadastro de casa, área da associação e o aviso de casa aguardando liberação ou suspensa.
+
+## Stack
+
+- **Front-end:** React (Create React App), o mesmo código do sistema do Ilê
+- **Banco e autenticação:** Supabase (Postgres com isolamento por casa via RLS)
+- **E-mails:** Resend (Edge Functions)
 - **Hospedagem:** Cloudflare
-
-## Status
-
-Protótipo de apresentação. Os dados são fictícios e não há back-end conectado.
 
 ---
 
