@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { CASA } from '../components/AuthShell/AuthShell';
 import { PageMeta } from '../components/Seo/PageMeta';
 import { AtivarNotificacoes } from '../components/AtivarNotificacoes/AtivarNotificacoes';
@@ -28,6 +28,7 @@ import { formatMoneyBRL } from '../utils/money';
 import { formatarTelefoneMascara, somenteDigitosTelefone } from '../utils/telefone';
 import './Portal.css';
 import { CampoData } from '../components/CampoData/CampoData';
+import { BASE } from '../lib/plataforma';
 
 type Aba = 'comunicados' | 'calendario' | 'minha';
 type AbaMinha = 'debitos' | 'agendar' | 'atendimentos' | 'dados';
@@ -89,7 +90,7 @@ export default function Portal() {
   // Lembra o endereço do portal: o app instalado na Tela de Início abre direto aqui
   useEffect(() => {
     try {
-      localStorage.setItem('app_inicio', window.location.pathname);
+      localStorage.setItem('app_inicio', window.location.pathname.slice(BASE.length) || '/');
     } catch {
       /* sem storage */
     }
@@ -171,7 +172,7 @@ export default function Portal() {
             <>
               <h1 className="portal__titulo">Página não encontrada</h1>
               <p className="portal__suave">
-                Confira o endereço ou <a href="/">volte para o início</a>.
+                Confira o endereço ou <Link to="/">volte para o início</Link>.
               </p>
             </>
           ) : (

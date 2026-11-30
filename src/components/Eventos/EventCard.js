@@ -1,19 +1,20 @@
 import './EventCard.css';
 import { googleCalendarUrl } from '../../utils/ics.ts';
+import { BASE, origemPublica } from '../../lib/plataforma';
 
 // 🔵 ÍCONE: Mapeamento de tipos para ícones — adicione novos tipos aqui
 export const EVENT_TYPE_ICONS = {
-  umbanda: '/icons/Umbanda.png',
-  quimbanda: '/icons/Quimbanda.png',
-  nacao: '/icons/Nação.png',
+  umbanda: BASE + '/icons/Umbanda.png',
+  quimbanda: BASE + '/icons/Quimbanda.png',
+  nacao: BASE + '/icons/Nação.png',
   // 🔵 ÍCONE: "outro" usa imagem enviada pelo usuário (base64 após crop)
   outro: null,
 };
 
 const EVENT_TYPE_ICONS_FALLBACK = {
-  umbanda: '/icons/umbanda.svg',
-  quimbanda: '/icons/quimbanda.svg',
-  nacao: '/icons/nacao.svg',
+  umbanda: BASE + '/icons/umbanda.svg',
+  quimbanda: BASE + '/icons/quimbanda.svg',
+  nacao: BASE + '/icons/nacao.svg',
   outro: null,
 };
 
@@ -27,15 +28,15 @@ const EVENT_TYPE_LABELS = {
 function iconCandidatesByTipo(tipo) {
   if (tipo === 'outro') return [];
   if (tipo === 'umbanda') {
-    return ['/icons/Umbanda.png', '/icons/umbanda.png', '/icons/umbanda.svg', '/icons/Umbanda.svg'];
+    return [BASE + '/icons/Umbanda.png', BASE + '/icons/umbanda.png', BASE + '/icons/umbanda.svg', BASE + '/icons/Umbanda.svg'];
   }
   if (tipo === 'quimbanda') {
-    return ['/icons/Quimbanda.png', '/icons/quimbanda.png', '/icons/quimbanda.svg', '/icons/Quimbanda.svg'];
+    return [BASE + '/icons/Quimbanda.png', BASE + '/icons/quimbanda.png', BASE + '/icons/quimbanda.svg', BASE + '/icons/Quimbanda.svg'];
   }
   if (tipo === 'nacao') {
-    return ['/icons/Nação.png', '/icons/nacao.png', '/icons/nacao.svg', '/icons/Nação.svg'];
+    return [BASE + '/icons/Nação.png', BASE + '/icons/nacao.png', BASE + '/icons/nacao.svg', BASE + '/icons/Nação.svg'];
   }
-  return ['/icons/umbanda.svg'];
+  return [BASE + '/icons/umbanda.svg'];
 }
 
 // 🔵 ÍCONE: Tamanho do ícone no card — mobile: 48px, desktop: 56px
@@ -118,7 +119,7 @@ export default function EventCard({ evento, slug = '' }) {
     evento.nome,
     partes ? `${partes.dia} de ${String(partes.mes).toLowerCase()}, ${formatHora(evento.hora)}` : null,
     endereco,
-    typeof window !== 'undefined' ? `${window.location.origin}/${slug}/eventos` : null,
+    typeof window !== 'undefined' ? `${origemPublica()}/${slug}/eventos` : null,
   ]
     .filter(Boolean)
     .join('\n');

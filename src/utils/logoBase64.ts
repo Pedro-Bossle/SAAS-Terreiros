@@ -1,4 +1,4 @@
-import { logoCasa } from '../lib/plataforma';
+import { asset, logoCasa } from '../lib/plataforma';
 
 /**
  * Logo para uso no jsPDF: a logo da casa (Dados da casa) ou, sem ela, a da plataforma.
@@ -25,5 +25,5 @@ export const carregarLogoBase64 = (): Promise<string | null> =>
       img.onerror = onError;
     };
 
-    tryLoad('/images/logo-plataforma.png', () => resolve(null));
+    tryLoad(asset('/images/logo-plataforma.png'), () => resolve(null));
   });

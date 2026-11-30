@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabaseClient';
+import { asset } from '../lib/plataforma';
 
 /** Notificações push (Web Push) no navegador. */
 
@@ -39,7 +40,7 @@ function base64UrlParaUint8(b64: string): Uint8Array {
 export async function registrarServiceWorker(): Promise<ServiceWorkerRegistration | null> {
   if (!('serviceWorker' in navigator)) return null;
   try {
-    const reg = await navigator.serviceWorker.register('/sw.js');
+    const reg = await navigator.serviceWorker.register(asset('/sw.js'), { scope: asset('/') });
     await navigator.serviceWorker.ready;
     return reg;
   } catch {
@@ -49,7 +50,7 @@ export async function registrarServiceWorker(): Promise<ServiceWorkerRegistratio
 
 async function assinaturaDoAparelho(): Promise<PushSubscription | null> {
   if (!('serviceWorker' in navigator)) return null;
-  const reg = await navigator.serviceWorker.getRegistration('/');
+  const reg = await navigator.serviceWorker.getRegistration(asset('/'));
   return reg ? reg.pushManager.getSubscription() : null;
 }
 

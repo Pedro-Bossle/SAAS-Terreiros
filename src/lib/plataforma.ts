@@ -4,13 +4,24 @@
  */
 export const PLATAFORMA_NOME = process.env.REACT_APP_PLATAFORMA_NOME || 'Plataforma Terreiros';
 
-export const LOGO_PLATAFORMA = '/images/logo-plataforma.svg';
+/**
+ * Caminho base do site. Vazio quando o app está na raiz do domínio; no GitHub Pages
+ * o build usa PUBLIC_URL=/SAAS-Terreiros e tudo (rotas, imagens, links) fica debaixo dele.
+ */
+export const BASE = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+
+/** Caminho de um arquivo da pasta public (ex.: asset('/images/x.png')). */
+export function asset(caminho: string): string {
+  return `${BASE}${caminho}`;
+}
+
+export const LOGO_PLATAFORMA = asset('/images/logo-plataforma.svg');
 
 /** Endereço público (links enviados por WhatsApp/e-mail). Sem barra no fim. */
 export function origemPublica(): string {
   const env = (process.env.REACT_APP_PUBLIC_ORIGIN || '').trim().replace(/\/$/, '');
   if (env) return env;
-  if (typeof window !== 'undefined') return window.location.origin;
+  if (typeof window !== 'undefined') return `${window.location.origin}${BASE}`;
   return '';
 }
 

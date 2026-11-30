@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { NavLink } from 'react-router-dom';
 import { LOGO_PLATAFORMA, PLATAFORMA_NOME } from '../../lib/plataforma';
+import { asset } from '../../lib/plataforma';
 
 /**
  * Cabeçalho do site público. Com `casa` (páginas /<casa>/...), mostra nome e logo da casa e o menu
@@ -63,7 +64,7 @@ const Header = ({ casa = null, slug = '' }) => {
                         <NavLink className="header-menu" to="/cadastrar-casa" onClick={handleCloseMenu}>Cadastrar minha casa</NavLink>
                     </>
                 )}
-                <NavLink className="header-menu login-button" to={logado ? "/dashboard" : "/login"} onClick={handleCloseMenu}><img className='button_icon' src="/images/icons/user-icon.png" alt=''/> Área Restrita</NavLink>
+                <NavLink className="header-menu login-button" to={logado ? "/dashboard" : "/login"} onClick={handleCloseMenu}><img className='button_icon' src={asset('/images/icons/user-icon.png')} alt=''/> Área Restrita</NavLink>
             </nav>
         </div>
     )
