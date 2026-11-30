@@ -6,6 +6,18 @@ Plataforma de gestão para casas de religião de matriz africana, pensada para a
 
 > O protótipo navegável antigo (só front-end, dados fictícios) continua em [`prototipo/index.html`](prototipo/index.html), publicado em https://pedro-bossle.github.io/SAAS-Terreiros/prototipo/.
 
+## Modo de teste (agora)
+
+Enquanto o projeto Supabase não existe, o sistema roda **inteiro no navegador**: sem as variáveis `REACT_APP_SUPABASE_URL` e `REACT_APP_SUPABASE_ANON_KEY`, o app usa um banco local no `localStorage` com dados de exemplo. É só publicar o build (ou rodar `npm start`) e mandar o link para o pessoal testar.
+
+- Cada navegador tem os próprios dados; o botão **Modo de teste** (canto inferior esquerdo) lista os logins e tem **Restaurar dados de exemplo**.
+- Logins (senha `teste123`): `associacao@teste.com`, `casa@teste.com` (dirigente), `zelador@teste.com` (equipe sem financeiro), `teste@teste.com` (casa em teste grátis) e `aguardando@teste.com` (casa aguardando liberação).
+- Portal do membro: `/casa-exemplo`, CPF `111.222.333-44`, nascimento `10/05/1990`.
+- Valem as mesmas regras do banco real: cada casa só vê os próprios dados, o caixa recebe as baixas automaticamente, casa aguardando ou suspensa fica bloqueada, etc. (código em `src/lib/local/`).
+- E-mails e notificações push não são enviados; quando um acesso é criado, a senha provisória aparece na tela.
+
+**Quando o Supabase for criado**, siga "Como colocar no ar" abaixo e preencha o `.env.local`: o mesmo código passa a usar o banco real, sem mudar nada nas telas. Para forçar o modo de teste mesmo com as variáveis preenchidas, use `REACT_APP_MODO_TESTE=true`.
+
 ## Perfis
 
 | Perfil | Entra por | O que faz |

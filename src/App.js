@@ -19,6 +19,7 @@ import CadastroMembroPublico from './pages/CadastroMembroPublico';
 import Pagar from './pages/Pagar';
 import Portal from './pages/Portal';
 import Agendar from './pages/Agendar';
+import { ModoTeste } from './components/ModoTeste/ModoTeste';
 
 function App() {
   const location = useLocation();
@@ -95,6 +96,8 @@ function App() {
   const renderWithLayout = (page) => <Layout>{page}</Layout>;
 
   return (
+    <>
+    <ModoTeste />
     <Routes>
       {/* Plataforma */}
       <Route path="/" element={renderWithLayout(<Plataforma />)} />
@@ -118,6 +121,7 @@ function App() {
       <Route path="/:slug/agendar" element={<Agendar />} />
       <Route path="/:slug" element={<Portal />} />
     </Routes>
+    </>
   );
 }
 export default App;

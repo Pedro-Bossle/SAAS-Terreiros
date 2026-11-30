@@ -6,7 +6,7 @@ import './Plataforma.css';
 
 /** Pedido de cadastro de uma casa pelo site: entra como "aguardando liberação" da associação. */
 export default function CadastrarCasa() {
-  const [pronto, setPronto] = useState<{ email_enviado: boolean } | null>(null);
+  const [pronto, setPronto] = useState<{ email_enviado: boolean; senha_temporaria?: string | null } | null>(null);
   return (
     <div className="plat">
       <PageMeta title="Cadastrar minha casa" path="/cadastrar-casa" />
@@ -20,7 +20,9 @@ export default function CadastrarCasa() {
             <p>
               {pronto.email_enviado
                 ? 'Enviamos para o e-mail do dirigente o acesso à área restrita, com uma senha provisória.'
-                : 'O acesso do dirigente foi criado. Se o e-mail com a senha provisória não chegar, use "Esqueci minha senha" na tela de entrada.'}{' '}
+                : pronto.senha_temporaria
+                  ? `Modo de teste: o e-mail não é enviado. Entre com o e-mail do dirigente e a senha provisória ${pronto.senha_temporaria}.`
+                  : 'O acesso do dirigente foi criado. Se o e-mail com a senha provisória não chegar, use "Esqueci minha senha" na tela de entrada.'}{' '}
               Enquanto a casa não for liberada, a área restrita mostra o aviso de aguardando liberação.
             </p>
             <Link className="plat-btn plat-btn--bordo" to="/login">
