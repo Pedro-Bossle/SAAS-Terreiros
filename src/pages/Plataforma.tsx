@@ -151,16 +151,27 @@ const ENDERECOS: Array<[string, string]> = [
   ['/nome-da-casa/pagar', 'Link de cobrança com QR Pix'],
 ];
 
-const PROXIMOS: Array<{ feito: boolean; texto: string }> = [
-  { feito: true, texto: 'Telas e funções do sistema do Ilê adaptadas para várias casas' },
-  { feito: true, texto: 'Banco multi-casa com isolamento testado (migrations prontas)' },
-  { feito: true, texto: 'Área da associação e cadastro de casa' },
-  { feito: true, texto: 'Versão de teste no navegador publicada para o pessoal' },
-  { feito: false, texto: 'Criar o projeto Supabase e aplicar as migrations' },
-  { feito: false, texto: 'Configurar e-mail (Resend) e notificações push' },
-  { feito: false, texto: 'Definir os valores de cada faixa de plano' },
-  { feito: false, texto: 'Escolher o domínio da plataforma' },
-  { feito: false, texto: 'Cadastrar a diretoria da associação e as primeiras casas' },
+const PROXIMOS: Array<{ titulo: string; texto: string }> = [
+  {
+    titulo: 'Montar o modelo para a associação',
+    texto: 'Definir como a associação vai operar a plataforma: quem da diretoria tem acesso, como as casas são aprovadas e o que é acompanhado em cada uma.',
+  },
+  {
+    titulo: 'Definir valores e honorários',
+    texto: 'Fechar o preço de cada faixa de plano para as casas e os honorários de implantação, suporte e manutenção.',
+  },
+  {
+    titulo: 'Montar o escopo em 3 MVPs com desconto',
+    texto: 'Dividir a entrega em três etapas, cada uma utilizável por si só, com condição especial para quem entrar já no começo.',
+  },
+  {
+    titulo: 'Pesquisar com quem vai usar',
+    texto: 'Ouvir dirigentes, equipes e filhos de santo de algumas casas para validar as telas e ajustar prioridades antes do lançamento.',
+  },
+  {
+    titulo: 'Liberar para uso geral e divulgar',
+    texto: 'Abrir o cadastro para todas as casas e divulgar a plataforma pela associação e pelas redes.',
+  },
 ];
 
 /* ───────────────────────── Página ───────────────────────── */
@@ -356,15 +367,17 @@ export default function Plataforma() {
 
       <section id="proximos" className="doc-secao">
         <h2>Próximos passos</h2>
-        <ul className="doc-passos">
-          {PROXIMOS.map((p) => (
-            <li key={p.texto} className={p.feito ? 'is-feito' : ''}>
-              <span aria-hidden="true">{p.feito ? '✓' : ''}</span>
-              {p.texto}
-              <span className="doc-sr">{p.feito ? ' (feito)' : ' (pendente)'}</span>
+        <ol className="doc-passos">
+          {PROXIMOS.map((p, n) => (
+            <li key={p.titulo}>
+              <span aria-hidden="true">{n + 1}</span>
+              <div>
+                <strong>{p.titulo}</strong>
+                <p>{p.texto}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     </div>
   );
