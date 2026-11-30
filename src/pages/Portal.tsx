@@ -29,6 +29,8 @@ import { formatarTelefoneMascara, somenteDigitosTelefone } from '../utils/telefo
 import './Portal.css';
 import { CampoData } from '../components/CampoData/CampoData';
 import { BASE } from '../lib/plataforma';
+import { PreencherTeste } from '../components/ModoTeste/PreencherTeste';
+import { ENTRADAS_PORTAL_TESTE } from '../lib/local/semente';
 
 type Aba = 'comunicados' | 'calendario' | 'minha';
 type AbaMinha = 'debitos' | 'agendar' | 'atendimentos' | 'dados';
@@ -371,6 +373,16 @@ function Entrar({ token, aviso, onEntrou }: { token: string; aviso: string | nul
       <h1 className="portal__titulo">Entre na sua área</h1>
       <p className="portal__suave">Veja seus débitos, seus dados e agende um horário com os zeladores.</p>
       {aviso && <p className="portal__aviso">{aviso}</p>}
+      <PreencherTeste
+        opcoes={ENTRADAS_PORTAL_TESTE.map((t) => ({
+          rotulo: t.rotulo,
+          preencher: () => {
+            setIdent(t.ident);
+            setNasc(t.nascimento);
+            setErro(null);
+          },
+        }))}
+      />
       <label className="portal__campo">
         <span>CPF ou e-mail</span>
         <input

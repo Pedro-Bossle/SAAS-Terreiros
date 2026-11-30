@@ -18,6 +18,8 @@ import { downloadIcs, googleCalendarUrl } from '../utils/ics';
 import { formatMoneyBRL } from '../utils/money';
 import { formatarTelefoneMascara, somenteDigitosTelefone } from '../utils/telefone';
 import './Portal.css';
+import { PreencherTeste } from '../components/ModoTeste/PreencherTeste';
+import { ENTRADAS_AGENDAR_TESTE } from '../lib/local/semente';
 
 /** WhatsApp da casa desta página (Dados da casa); definido quando a página carrega. */
 let whatsappCasa: string | null = null;
@@ -253,6 +255,31 @@ function Identificar({ token, aviso, onEntrou }: { token: string; aviso: string 
           : 'Crie seu cadastro em um minuto. Ele fica salvo para os próximos agendamentos.'}
       </p>
       {aviso && <p className="portal__aviso">{aviso}</p>}
+      <PreencherTeste
+        opcoes={[
+          ...ENTRADAS_AGENDAR_TESTE.ja.map((t) => ({
+            rotulo: t.rotulo,
+            preencher: () => {
+              setModo('ja');
+              setNome(t.nome);
+              setNasc(t.nascimento);
+              setErro(null);
+            },
+          })),
+          {
+            rotulo: ENTRADAS_AGENDAR_TESTE.novo.rotulo,
+            preencher: () => {
+              const t = ENTRADAS_AGENDAR_TESTE.novo;
+              setModo('novo');
+              setNome(t.nome);
+              setNasc(t.nascimento);
+              setWhats(t.whatsapp);
+              setEmail(t.email);
+              setErro(null);
+            },
+          },
+        ]}
+      />
 
       <label className="portal__campo">
         <span>{modo === 'ja' ? 'Seu nome' : 'Nome completo'}</span>

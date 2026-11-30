@@ -12,6 +12,8 @@ import './Auth.css';
 import AuthShell from '../components/AuthShell/AuthShell';
 import IconeOlho from '../components/IconeOlho';
 import { origemPublica } from '../lib/plataforma';
+import { PreencherTeste } from '../components/ModoTeste/PreencherTeste';
+import { LOGINS_TESTE, SENHA_TESTE } from '../lib/local/semente';
 
 function getMensagemErroAuth(errorMessage) {
   const msg = (errorMessage || '').toLowerCase();
@@ -180,6 +182,17 @@ const Login = () => {
       <form className="auth-card" onSubmit={handleLogin}>
         <h1 className="auth-card__title">Entrar</h1>
         <p>Use o email e a senha da sua conta na casa.</p>
+        <PreencherTeste
+          opcoes={LOGINS_TESTE.map((l) => ({
+            rotulo: l.papel,
+            detalhe: l.email,
+            preencher: () => {
+              setEmail(l.email);
+              setSenha(SENHA_TESTE);
+              setError('');
+            },
+          }))}
+        />
 
         <label htmlFor="email">Email</label>
         <input

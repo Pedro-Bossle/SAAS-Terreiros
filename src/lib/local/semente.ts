@@ -24,6 +24,19 @@ export const LOGINS_TESTE = [
 
 export const PORTAL_TESTE = { slug: 'casa-exemplo', cpf: '111.222.333-44', nascimento: '10/05/1990' };
 
+/** Atalhos das telas de entrada (portal e agendar) — pessoas que existem nos dados de exemplo. */
+export const ENTRADAS_PORTAL_TESTE = [
+  { rotulo: 'Maria da Silva (CPF)', ident: '111.222.333-44', nascimento: '1990-05-10' },
+  { rotulo: 'João Pereira (e-mail)', ident: 'joao@exemplo.com', nascimento: '1985-11-02' },
+];
+export const ENTRADAS_AGENDAR_TESTE = {
+  ja: [
+    { rotulo: 'Roberta Mendes (cliente)', nome: 'Roberta Mendes', nascimento: '1988-07-12' },
+    { rotulo: 'Maria da Silva (filha da casa)', nome: 'Maria da Silva', nascimento: '1990-05-10' },
+  ],
+  novo: { rotulo: 'Cliente novo de exemplo', nome: 'Cliente de Teste Souza', nascimento: '1993-03-03', whatsapp: '51990001234', email: 'cliente.teste@exemplo.com' },
+};
+
 function add(t: string, linha: Row, tid: string | null): Row {
   const r = completarNova(t, linha, tid, null);
   tabela(t).push(r);
